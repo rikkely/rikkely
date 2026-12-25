@@ -1,0 +1,48 @@
+name: 织
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: knit
+  cancel-in-progress: true
+
+jobs:
+  knit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 取数，织图
+        run: node knit/index.mjs
+
+      - name: 挂出去
+        run: |
+          cd dist
+          git init -q -b output && git add . && git commit -qm "织到 $(date -u +%F)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+      # 改了 me.mjs，README 和新描的字也会跟着变
+      - name: 把 README 存回来
+        run: |
+          git add README.md knit/glyphs.json
+          git diff --cached --quiet || { git commit -qm '重织 README' && git push -q; }
+
+      # 公开仓库六十天没动静，定时任务会被 GitHub 停掉
+      - name: 续上定时任务
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/knit.yml/enable"
