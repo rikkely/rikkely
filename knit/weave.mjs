@@ -2,10 +2,10 @@
 import { smooth, bend, rope, f } from './yarn.mjs';
 import { write, writeUp, heading, width } from './type.mjs';
 import { silk } from './scarf.mjs';
-import { DYE, thick } from './dye.mjs';
+import { DYE, ink, thick } from './dye.mjs';
 const J = DYE.jiang;
 
-export function weave({ W, small, ink, enter, exit, words }) {
+export function weave({ W, small, enter, exit, words }) {
   const { warp, weft } = words, hs = small ? 46 : 68, w = thick(small), hx = small ? 2 : 26, low = enter < W / 2 ? 0 : small ? 14 : 28, hy = low + (small ? 46 : 70), step = hs + (small ? 8 : 10), slack = small ? 18 : 24;
   const x0 = small ? 6 : 318, x1 = small ? W - 14 : W - 22, bw = (x1 - x0) / warp.length, y0 = low + (small ? 206 : 58), bh = small ? 24 : 28, yw = y0 + bh * weft.length, y1 = yw + slack, H = Math.round(y1 + (small ? 58 : 52)), t = small ? 3 : 4;
   // 斜纹：每根纬线跨两根经线，下一根错开一格，所以看起来是斜的

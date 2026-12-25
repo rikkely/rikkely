@@ -67,12 +67,15 @@ const get = (face, ch) => {
 };
 export const width = (face, str, size, track = 0) => [...str].reduce((w, ch) => w + get(face, ch)[0] * size / bank[face].em + track, -track);
 
+// 颜色给 #rrggbb 就写死，给一个字母就是样式里的那一类（见 dye.mjs）
+const tint = (c) => c[0] === '#' ? `fill="${c}"` : `class="${c}"`;
+
 // 写一行字。y 是基线
-export function write(face, str, { x = 0, y = 0, size = 12, fill, anchor = 0, track = 0, more = '' }) {
+export function write(face, str, { x = 0, y = 0, size = 12, fill, anchor = 0, track = 0 }) {
   const k = size / bank[face].em, d = face === 'px' ? 0 : size < 24 ? 2 : 1; let at = x - width(face, str, size, track) * anchor, out = '';
   if (face === 'px') at = Math.round(at);
   for (const ch of str) { const [adv, cs] = get(face, ch); out += draw(cs, at, y, k, d); at += adv * k + track; }
-  return `<path fill="${fill}"${more} d="${out}"/>`;
+  return `<path ${tint(fill)} d="${out}"/>`;
 }
 
 // 竖着写：西文整个转过去，和经线一个方向
@@ -92,7 +95,7 @@ export function wrap(face, str, size, room) {
 export function heading(str, { x, y, size, fill, down = 0 }) {
   const k = size / bank.song.em, silk = []; let at = x, out = '';
   for (const ch of str) { const [adv, cs, box] = bank.song.g[ch]; if (box) at += size * .17; out += draw(cs, at, y, k, 1); if (box) silk.push({ x: at - size * .13, y: y - box[3] * k, w: size * .49, h: (box[3] - box[1]) * k }); if (down) { y += down; at = x; } else at += adv * k; }
-  return { svg: `<path fill="${fill}" d="${out}"/>`, silk, end: at };
+  return { svg: `<path ${tint(fill)} d="${out}"/>`, silk, end: at };
 }
 
 // 缺字的时候补描。返回 true 就该重画一遍

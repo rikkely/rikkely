@@ -4,7 +4,7 @@
 import { smooth, bend, rope, f } from './yarn.mjs';
 import { sew, light, patch } from './cloth.mjs';
 import { write, heading, width } from './type.mjs';
-import { DYE, thick } from './dye.mjs';
+import { DYE, ink, thick } from './dye.mjs';
 
 export const RAMP = ['gan', 'zi', 'qian', 'hong', 'su'];            // 越写越亮
 const EDGE = ['#1a2450', '#0a1029', '#40518c'], GROUND = '#0b112c';
@@ -12,7 +12,7 @@ const EDGE = ['#1a2450', '#0a1029', '#40518c'], GROUND = '#0b112c';
 // 绞丝旁：线从上面来，折两折，再提一笔
 export const silk = (b) => [[.58, .02], [.08, .36], [.8, .32], [.02, .7], [.88, .65], [.0, 1.04], [1.0, .86]].map(([x, y]) => [b.x + b.w * x, b.y + b.h * y]);
 
-export function year({ W, small, ink, enter, exit, year, words }) {
+export function year({ W, small, enter, exit, year, words }) {
   const cw = small ? 10.6 : 14, ch = small ? 9.2 : 12, rows = 9, weeks = year.weeks.slice(-53), n = weeks.length, w = small ? 6 : 8, tw = thick(small);
   const hs = small ? 46 : 68, hx = W - hs * 2.17 - (small ? 2 : 12), hy = small ? 52 : 74, cut = small ? 112 : 94, top = cut + (small ? 30 : 36), gap = small ? ch * 5 : 0;
   const X0 = small ? 12 : 54, half = small ? Math.ceil(n / 2) : n;
@@ -120,4 +120,4 @@ ${under}${plies}${head}${sheep}` },
     { name: 'foot', W, y: foot, H: H - foot, alt: '', svg: `${months.at(-1)}${rope(tail, { w: tw, dye: J, keep: part(foot, H) })}` },
   ];
 }
-const dot = (x, y, r) => `M${f(x - r, 2)} ${f(y, 2)}a${f(r, 2)} ${f(r, 2)} 0 1 0 ${f(r * 2, 2)} 0a${f(r, 2)} ${f(r, 2)} 0 1 0 ${f(-r * 2, 2)} 0Z`;
+export const dot = (x, y, r) => `M${f(x - r, 2)} ${f(y, 2)}a${f(r, 2)} ${f(r, 2)} 0 1 0 ${f(r * 2, 2)} 0a${f(r, 2)} ${f(r, 2)} 0 1 0 ${f(-r * 2, 2)} 0Z`;

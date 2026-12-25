@@ -1,7 +1,7 @@
 // node knit/index.mjs            从 GitHub 取数，织到 dist/
 // node knit/index.mjs data.json  用存好的数据织
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { INK } from './dye.mjs';
+import { lettering } from './dye.mjs';
 import { borrow } from './type.mjs';
 import { hero } from './hero.mjs';
 import { year } from './scarf.mjs';
@@ -17,9 +17,10 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 const alts = {}, slots = Math.ceil(me.works.list.length / 3) * 3;
 function all() {
   const files = {};
-  for (const theme of ['light', 'dark']) for (const small of [false, true]) {
-    const c = { W: small ? 310 : 846, small, ink: INK[theme] }, x = small ? { hero: 262, scarf: 74, weave: 74 } : { hero: 724, scarf: 128, weave: 128 }, list = me.works.list, odd = slots / 3 % 2;
-    const put = (name, s) => { alts[name] = esc(s.alt); files[`${name}-${theme}${small ? '-s' : ''}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${s.y || 0} ${s.W} ${s.H}" width="${s.W}" height="${s.H}" role="img" aria-label="${alts[name]}">${s.svg.replace(/\n/g, '')}</svg>\n`; };
+  // 电脑上分深浅两张；手机上一张，深浅都在里面
+  for (const theme of ['light', 'dark', 'auto']) {
+    const small = theme === 'auto', c = { W: small ? 310 : 846, small }, x = small ? { hero: 262, scarf: 74, weave: 74 } : { hero: 724, scarf: 128, weave: 128 }, list = me.works.list, odd = slots / 3 % 2;
+    const put = (name, s) => { alts[name] = esc(s.alt); files[`${name}-${small ? 's' : theme}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${s.y || 0} ${s.W} ${s.H}" width="${s.W}" height="${s.H}" role="img" aria-label="${alts[name]}"><style>${lettering(theme)}</style>${s.svg.replace(/\n/g, '')}</svg>\n`; };
     put('hero', hero({ ...c, exit: x.hero, words: me.hero }));
     for (const s of year({ ...c, enter: x.hero, exit: x.scarf, year: data.year, words: me.year })) put(s.name, s);
     put('works', title({ ...c, enter: x.scarf, words: me.works }));

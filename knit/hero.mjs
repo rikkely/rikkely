@@ -1,7 +1,7 @@
 // 名字。线从左边的头像里牵出来，一笔写成 rikkely，写完剩一截垂着。
 import { smooth, rope, measure, trace, f } from './yarn.mjs';
 import { write } from './type.mjs';
-import { DYE, thick } from './dye.mjs';
+import { DYE, ink, thick } from './dye.mjs';
 
 // y 向上，基线是 0，x 字高 60
 const NAME = [[4, 3], [17, 20], [27, 48], [33, 67], [41, 61], [52, 58], [61, 57], [62, 44], [58, 22], [62, 6], [74, 1], [88, 12],
@@ -12,7 +12,7 @@ const NAME = [[4, 3], [17, 20], [27, 48], [33, 67], [41, 61], [52, 58], [61, 57]
   [364, 42], [379, 88], [386, 118], [383, 136], [373, 138], [365, 122], [362, 90], [361, 42], [364, 12], [377, 0], [392, 12],
   [403, 38], [410, 58], [415, 60], [414, 46], [411, 22], [418, 4], [431, 1], [444, 14], [453, 42], [458, 59], [461, 55], [459, 24], [455, -14]];
 
-export function hero({ W, small, ink, exit, words }) {
+export function hero({ W, small, exit, words }) {
   const [H, k, X, Y, w] = small ? [150, .556, 32, 92, 6] : [276, 1.36, 140, 202, 11], slant = .17;
   const name = NAME.map(([x, y]) => [X + (x + y * slant) * k, Y - y * k]);
   // 头像在这一页的左边，线就从那边牵过来
@@ -28,5 +28,5 @@ export function hero({ W, small, ink, exit, words }) {
 <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path class="pen" d="${trace(pts.filter((_, i) => i % 3 === 0 || i === pts.length - 1))}" fill="none" stroke="#fff" stroke-width="${w * 1.7}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${f(len + 30)}"/></mask>
 <g mask="url(#m)">${rope(pts, { w: (d, len) => { const t = Math.max(0, Math.min(1, (len - d - (small ? 14 : 18)) / (small ? 60 : 110))); return thick(small) + (w - thick(small)) * t; }, dye: DYE.jiang })}</g>
 <g transform="translate(${f(dot[0])} ${f(dot[1])})"><g class="pop">${petal(5, r, r * .82, DYE.su[0], DYE.su[1])}<circle r="${f(r * .72)}" fill="${DYE.ti[0]}" stroke="${DYE.ti[1]}" stroke-width="${small ? .6 : 1}"/></g></g>
-<g class="late">${write('fang', say, { x: sx, y: sy, size: fs, fill: ink.ink, anchor: small ? 1 : 0 })}${write('fang', small ? words.hello[0] : words.hello.join(''), small ? { x: 2, y: H - 13, size: 15, fill: ink.quiet } : { x: 140, y: H - 18, size: 20, fill: ink.quiet })}</g>` };
+<g class="late">${write('fang', say, { x: sx, y: sy, size: fs, fill: ink.ink, anchor: small ? 1 : 0 })}${write('fang', small ? words.hello[0] : words.hello.join(''), small ? { x: 2, y: H - 13, size: 15, fill: ink.ink } : { x: 140, y: H - 18, size: 20, fill: ink.ink })}</g>` };
 }

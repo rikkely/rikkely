@@ -14,6 +14,7 @@
 | [`cloth.mjs`](cloth.mjs) | 布：一针是一笔画完的 |
 | [`scarf.mjs`](scarf.mjs) | 围巾、线头和羊 |
 | [`weave.mjs`](weave.mjs) | 格子布 |
+| [`dye.mjs`](dye.mjs) | 颜色：字会自己跟着页面的深浅换，猜错了也读得出来 |
 | [`type.mjs`](type.mjs) | 字：图里带不了字体，所以都描成轮廓 |
 | [`readme.mjs`](readme.mjs) | 拼成一页，中间一个空格都不能有，不然线就断了 |
 

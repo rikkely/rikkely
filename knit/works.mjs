@@ -4,18 +4,18 @@ import { knit } from './cloth.mjs';
 import { write, heading, width, wrap } from './type.mjs';
 import { silk } from './scarf.mjs';
 import { chart, KEY } from './charts.mjs';
-import { DYE, thick } from './dye.mjs';
+import { DYE, ink, thick } from './dye.mjs';
 
 const J = DYE.jiang, LY = (small) => small ? 12 : 17;
 
-export function title({ W, small, ink, enter, words }) {
+export function title({ W, small, enter, words }) {
   const w = thick(small), [H, hs, hy] = small ? [74, 46, 48] : [100, 68, 68], h = heading(words.title, { x: small ? 2 : 26, y: hy, size: hs, fill: ink.ink }), b = h.silk[0], zig = bend([[enter, -14], [enter, 0], ...silk(b)], small ? 3 : 4.4), e = zig.at(-1), out = small ? 5 : 9;
   const line = [...zig, ...smooth([e, [e[0] + 6, e[1] + 6], [e[0], hy + (small ? 12 : 16)], [b.x - hs * .3, hy + (small ? 13 : 17)], [out + 12, hy + (small ? 13 : 18)], [out, H - 2], [out, H + 12]]).slice(1)];
   return { name: 'works', W, H, alt: words.title, svg: `${h.svg}${write('fang', small ? words.short : words.line, { x: h.end + (small ? 10 : 22), y: hy - (small ? 4 : 6), size: small ? 17 : 22, fill: ink.ink })}${rope(line, { w, dye: J, keep: (q) => q.y < H + w })}` };
 }
 
 // 一块小样。i 是第几块，n 是一共几块；线一行向右、一行向左
-export function card(it, i, n, { small, ink, repo }) {
+export function card(it, i, n, { small, repo }) {
   const w = thick(small), [W, H] = small ? [103, 136] : [282, 146], row = Math.floor(i / 3), col = i % 3, right = row % 2 === 0, y = LY(small), m = small ? 5 : 9, wave = (x) => y + (small ? 1.6 : 2.6) * (1 - Math.cos(x / W * 6.2832));
   const along = Array.from({ length: 13 }, (_, k) => [W * k / 12, wave(W * k / 12)]), bendIn = [[m, -12], [m, 0], [m + 1, y * .5], [m + y * .7, y - 1]], bendOut = [[W - m - y * .9, y + 1], [W - m - 1, y + y * .8], [W - m, y * 3], [W - m, H + 12]];
   const start = right ? col === 0 : col === 2, end = right ? col === 2 : col === 0, flip = (p) => p.map(([a, b]) => [W - a, b]); let pts = right ? along : flip(along);
