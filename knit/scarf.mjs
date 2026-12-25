@@ -6,7 +6,7 @@ import { sew, light, patch } from './cloth.mjs';
 import { write, heading, width } from './type.mjs';
 import { DYE, ink, thick } from './dye.mjs';
 
-export const RAMP = ['gan', 'zi', 'qian', 'hong', 'su'];            // 越写越亮
+export const RAMP = ['gan', 'zi', 'qian', 'hong', 'su'];            // 没写，比平常少，和平常一样，比平常多，忙得多
 const EDGE = ['#1a2450', '#0a1029', '#40518c'], GROUND = '#0b112c';
 
 // 绞丝旁：线从上面来，折两折，再提一笔
