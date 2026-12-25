@@ -107,7 +107,7 @@ export function year({ W, small, ink, enter, exit, year, words }) {
   const part = (a, b) => (q) => q.y > a - w && q.y < b + w;
   return [
     { name: 'year', W, y: 0, H: cut, alt: words.title, svg: `${note}${h.svg}${rope(line, { w: tw, dye: J, keep: part(0, cut) })}` },
-    { name: 'scarf', W, y: cut, H: foot - cut, alt: words.alt(year.total, date), svg: `<style>
+    { name: 'scarf', W, y: cut, H: foot - cut, alt: words.alt, svg: `<style>
 .r{animation:run ${f(T, 2)}s linear infinite backwards}.w{animation:walk ${f(T, 2)}s linear infinite backwards}
 .f{transform-box:fill-box;transform-origin:center;animation:eat ${f(T, 2)}s linear infinite backwards}
 .lick{animation:lick 1.7s linear infinite}.bob{animation:bob .44s ease-in-out infinite alternate}.l1,.l2{transform-box:fill-box;transform-origin:50% 0;animation:leg .44s ease-in-out infinite alternate}.l2{animation-direction:alternate-reverse}

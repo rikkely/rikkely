@@ -24,13 +24,13 @@ export function card(it, i, n, { small, ink, repo }) {
   const [sw, sh] = small ? [4.7, 4.1] : [5.6, 4.9], pw = sw * 17, px = small ? (W - pw) / 2 : 14, py = y + (small ? 5 : 8), tilt = [-1.4, 1, -.8, 1.3, -1.1, .9][i % 6], art = chart(it.art), base = KEY[art[14][0]];
   const peg = (x) => `<path fill="${DYE.ti[1]}" d="M${f(x - 3.2)} ${f(wave(x) - 7)}h6.400l-.8 17h-4.800Z"/><path fill="${DYE.ti[0]}" d="M${f(x - 2.2)} ${f(wave(x) - 6)}h4.400l-.6 15h-3.200Z"/><path fill="${DYE.ti[1]}" d="M${f(x - 2.6)} ${f(wave(x) - .6)}h5.200v1.400h-5.200Z"/>`;
   const cloth = `<g transform="rotate(${tilt} ${f(px + pw / 2)} ${f(py)})">${knit(art, { x: px, y: py, w: sw, h: sh, dye: KEY, ground: base[1], id: 'c' })}</g>`;
-  const stars = repo?.stars ? '★' + repo.stars : '', meta = [stars, repo?.language].filter(Boolean).join(' · ');
+  const stars = repo?.stars ? '★' + repo.stars : '';
   let text; if (small) { const ty = py + sh * 15 + 22; text = write('fang', it.name, { x: W / 2, y: ty, size: 15, fill: ink.ink, anchor: .5 }) + (stars ? write('px', stars, { x: W / 2, y: ty + 17, size: 12, fill: ink.star, anchor: .5 }) : ''); }
   else {
     const tx = px + pw + 14, lines = wrap('px', it.line, 12, W - tx - 18); text = write('fang', it.name, { x: tx, y: py + 24, size: 22, fill: ink.ink }) + lines.map((l, k) => write('px', l, { x: tx, y: py + 45 + k * 17, size: 12, fill: ink.quiet })).join('');
     if (stars) text += write('px', stars, { x: tx, y: py + 49 + lines.length * 17, size: 12, fill: ink.star }); if (repo?.language) text += write('px', (stars ? '· ' : '') + repo.language, { x: tx + (stars ? Math.ceil(width('px', stars + ' ', 12)) : 0), y: py + 49 + lines.length * 17, size: 12, fill: ink.quiet });
   }
-  return { name: 'work-' + (i + 1), W, H, alt: `${it.name}：${it.line}${meta ? `（${meta}）` : ''}`, svg: `${line}${cloth}${peg(px + (small ? 7 : 8))}${peg(px + pw - (small ? 7 : 8))}${text}` };
+  return { name: 'work-' + (i + 1), W, H, alt: `${it.name}：${it.line}`, svg: `${line}${cloth}${peg(px + (small ? 7 : 8))}${peg(px + pw - (small ? 7 : 8))}${text}` };
 }
 
 // 最后不满一行，就只剩一截线
